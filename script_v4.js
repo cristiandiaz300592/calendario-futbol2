@@ -6,6 +6,7 @@ const CSV_B = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTSwAjG8iObcMS7Zw
 const CSV_INT = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTSwAjG8iObcMS7Zwum05QM61k6on31_lCsxA4UFWx6nvTiA1BfA1_loV1Mc0N6mHAxEYXjO_ukKSgw/pub?gid=2047754953&single=true&output=csv";
 const CSV_NUEVO = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTSwAjG8iObcMS7Zwum05QM61k6on31_lCsxA4UFWx6nvTiA1BfA1_loV1Mc0N6mHAxEYXjO_ukKSgw/pub?gid=1979663092&single=true&output=csv";
 const CSV_COPA_CHILE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTSwAjG8iObcMS7Zwum05QM61k6on31_lCsxA4UFWx6nvTiA1BfA1_loV1Mc0N6mHAxEYXjO_ukKSgw/pub?gid=302573942&single=true&output=csv";
+const CSV_SUPERCOPA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTSwAjG8iObcMS7Zwum05QM61k6on31_lCsxA4UFWx6nvTiA1BfA1_loV1Mc0N6mHAxEYXjO_ukKSgw/pub?gid=1072158774&single=true&output=csv";
 
 // 📅 Fecha de hoy
 const hoy = new Date();
@@ -64,6 +65,7 @@ Promise.all([
   cargarCSV(CSV_INT, "Internacional"),
   cargarCSV(CSV_NUEVO, "Copa de la Liga"),
   cargarCSV(CSV_COPA_CHILE, "Copa Chile")
+  cargarCSV(CSV_SUPERCOPA, "Supercopa de Chile")
 ])
 
 .then(data => {
@@ -168,6 +170,7 @@ Promise.all([
     p.division === "Primera B" ? "b" :
     p.division === "Copa de la Liga" ? "copaliga" :
     p.division === "Copa Chile" ? "copachile" :
+    p.division === "Supercopa de Chile" ? "supercopa" :
     "int"
   }">
     ${p.division}
